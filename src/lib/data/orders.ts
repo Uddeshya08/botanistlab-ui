@@ -19,7 +19,7 @@ export const retrieveOrder = async (id: string) => {
       method: "GET",
       query: {
         fields:
-          "*payment_collections.payments,*items,*items.metadata,*items.variant,*items.product",
+          "+currency_code,+created_at,+status,+tax_total,+shipping_total,+shipping_tax_total,*payment_collections.payments,*items,+items.total,+items.tax_total,*items.metadata,*items.variant,*items.product",
       },
       headers,
       next,

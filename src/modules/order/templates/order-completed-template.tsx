@@ -19,11 +19,16 @@ export default async function OrderCompletedTemplate({
   const cookies = await nextCookies()
   const isOnboarding = cookies.get("_medusa_onboarding")?.value === "true"
   const orderNumber = getOrderReference(order)
+  const purchase = buildGooglePurchase(order, (reason) => {
+    if (reason !== "canceled" && reason !== "historical") {
+      console.warn("GA4 purchase omitted: invalid order data", { order_id: order.id, reason })
+    }
+  })
 
   return (
     <div data-testid="order-complete-container">
       <MetaPurchase orderId={order.id} />
-      <GooglePurchase purchase={buildGooglePurchase(order)} />
+      <GooglePurchase purchase={purchase} />
       {isOnboarding && <OnboardingCta orderId={order.id} />}
       <OrderConfirmationUI
         orderNumber={orderNumber}

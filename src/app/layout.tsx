@@ -1,5 +1,7 @@
 import { getSEOBaseURL } from "@lib/util/env"
 import type { Metadata } from "next"
+import Script from "next/script"
+import { GOOGLE_TAG_BOOTSTRAP } from "@lib/util/google-tag"
 import JsonLd from "@modules/common/components/json-ld"
 import GoogleAnalytics from "./components/GoogleAnalytics"
 import MicrosoftClarity from "./components/MicrosoftClarity"
@@ -21,6 +23,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en" data-mode="light" className="overflow-x-hidden">
       <body className="overflow-x-hidden">
+        <Script id="google-analytics-init" strategy="beforeInteractive">{GOOGLE_TAG_BOOTSTRAP}</Script>
         <JsonLd data={{
           "@context": "https://schema.org",
           "@graph": [

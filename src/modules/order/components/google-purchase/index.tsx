@@ -11,14 +11,16 @@ export default function GooglePurchase({ purchase }: { purchase: Purchase | unde
     let attempts = 0
     const send = () => {
       if (timer) clearTimeout(timer)
-      // The confirmation component can mount before Next's afterInteractive scripts.
+      // Retry until the external Google library, not just its queue, is ready.
       if (!trackGooglePurchase(purchase) && ++attempts < 60) timer = setTimeout(send, 500)
     }
     send()
     window.addEventListener("jardinBotanica:cookie-consent", send)
+    window.addEventListener("jardinBotanica:google-ready", send)
     return () => {
       if (timer) clearTimeout(timer)
       window.removeEventListener("jardinBotanica:cookie-consent", send)
+      window.removeEventListener("jardinBotanica:google-ready", send)
     }
   }, [purchase])
   return null
