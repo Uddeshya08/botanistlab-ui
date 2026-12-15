@@ -2268,12 +2268,19 @@ export async function listProductsByContentfulCategories({
       }
     }
 
-    const handlesToFetch = allHandles.slice(0, maxProducts)
-
     const products: HttpTypes.StoreProduct[] = []
-    for (const handle of handlesToFetch) {
+    for (const handle of allHandles) {
+      if (products.length >= maxProducts) break
       const product = await getProductByHandle({ handle, countryCode })
-      if (product) {
+      // Exclude products even when they also belong to another category.
+      const isBodyAndHands = product?.categories?.some((category) =>
+        [category.name, category.handle].some((value) =>
+          ["bodyhands", "bodyandhands"].includes(
+            (value || "").toLowerCase().replace(/[^a-z]/g, "")
+          )
+        )
+      )
+      if (product && !isBodyAndHands) {
         products.push(product)
       }
     }
