@@ -1,3 +1,4 @@
+import OrderReviewLinks from "@modules/reviews/order-review-links"
 import { getOrderStatus } from "@lib/util/order-status"
 import { convertToLocale } from "@lib/util/money"
 import { getOrderReference } from "@lib/util/order-reference"
@@ -84,6 +85,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
         )}
       </div>
 
+      <OrderReviewLinks orderId={order.id} />
       <div className="mt-4 flex justify-end md:justify-start xs:w-full sm:w-[50%]">
         <LocalizedClientLink href={`/account/orders/details/${order.id}`}>
           <button

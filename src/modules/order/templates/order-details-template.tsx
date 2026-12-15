@@ -1,4 +1,5 @@
 "use client"
+import OrderReviewLinks from "@modules/reviews/order-review-links"
 
 import { XMark } from "@medusajs/icons"
 import type { HttpTypes } from "@medusajs/types"
@@ -30,6 +31,7 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({ order }) =>
           <XMark className="w-4 h-4" /> <span className="hidden sm:inline">Back to </span>Overview
         </LocalizedClientLink>
       </div>
+      <OrderReviewLinks orderId={order.id} />
       <div
         className="flex h-full w-full flex-col divide-y divide-ui-border-base rounded-xl border border-ui-border-base bg-[#e3e3d8]"
         data-testid="order-details-container"

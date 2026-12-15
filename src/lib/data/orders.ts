@@ -45,9 +45,6 @@ export const listOrders = async (
     ...authHeaders,
   }
 
-  const next = {
-    ...(await getCacheOptions("orders")),
-  }
 
   return sdk.client
     .fetch<HttpTypes.StoreOrderListResponse>(`/store/orders`, {
@@ -60,11 +57,10 @@ export const listOrders = async (
         ...filters,
       },
       headers,
-      next,
-      cache: "force-cache",
+      cache: "no-store",
     })
     .then(({ orders }) => orders || [])
-    .catch(() => []) // Return empty array on error (including unauthorized) instead of throwing
+    .catch((err) => medusaError(err))
 }
 
 export const createTransferRequest = async (
@@ -116,4 +112,9 @@ export const declineTransferRequest = async (id: string, token: string) => {
     .declineTransfer(id, { token }, {}, headers)
     .then(({ order }) => ({ success: true, error: null, order }))
     .catch((err) => ({ success: false, error: err.message, order: null }))
+}
+
+export async function getOrderReviewLinks(id: string): Promise<Array<{title:string;url:string}>> {
+ const result=await sdk.client.fetch<{links:Array<{title:string;url:string}>}>("/store/custom/orders/"+encodeURIComponent(id)+"/review-links",{headers:await getAuthHeaders(),cache:"no-store"})
+ return result.links
 }

@@ -13,7 +13,7 @@ export function localizeHref(href: string | null | undefined, country = DEFAULT_
 }
 
 export function isUtilityPath(path: string): boolean {
-  return /^\/[a-z]{2}\/(?:account|accounts|auth|cart|checkout|order|forgot-password|reset-password|search)(?:\/|$)/i.test(path)
+  return /^\/[a-z]{2}\/(?:reviews|account|accounts|auth|cart|checkout|order|forgot-password|reset-password|search)(?:\/|$)/i.test(path)
 }
 
 // Only repair the known concatenation bug; unrelated invalid paths should stay 404s.
